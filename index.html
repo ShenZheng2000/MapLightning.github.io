@@ -236,7 +236,7 @@ const R = document.getElementById("results");
 // Relative paths: videos/<dataset>/<scene>/{per_frame,sequence}/<method>.mp4
 const DATASETS = {
   nusc: { name: "nuScenes",   dir: "videos/nuscenes" },
-  av2:  { name: "Argoverse2", dir: "videos/argoverse2" },
+  av2:  { name: "Argoverse 2", dir: "videos/argoverse2" },
 };
 const METHOD_FILE = { bev: "bev_projection", ca: "cross_attention", ours: "self_attention", gt: "ground_truth" };
 const vidPath = kind => Object.fromEntries(Object.entries(METHOD_FILE).map(
@@ -245,11 +245,14 @@ const LOCAL  = vidPath("per_frame");
 const GLOBAL = vidPath("sequence");
 
 const SCENES = [
-  ["nusc", "scene-0518"],
-  ["nusc", "scene-1083"],
-  ["nusc", "scene-0348"],
-  ["av2",  "4935629c-fd9e-3b2f-b68e-9489c89585df"],
+  ["nusc", "example-1"],
+  ["nusc", "example-2"],
+  ["nusc", "example-3"],
+  ["av2",  "example-1"],
 ];
+// Display label: number each example within its dataset
+const exampleNo = (dsKey, scene) =>
+  SCENES.filter(([d]) => d === dsKey).findIndex(([, s]) => s === scene) + 1;
 const COLS = [["BEV Projection","bev"], ["Cross-Attention","ca"], ["Self-Attention","ours"], ["Ground Truth","gt"]];
 
 let currentRate = 1;
@@ -308,7 +311,7 @@ function buildSceneBlock(dsKey, scene) {
 
   const title = document.createElement("div");
   title.className = "scene-title";
-  title.innerHTML = `<span>${ds.name}: ${scene}</span>`;
+  title.innerHTML = `<span>${ds.name}: Example ${exampleNo(dsKey, scene)}</span>`;
   const btn = document.createElement("button");
   btn.textContent = "▶ Play / ⏸ Pause";
   btn.addEventListener("click", () => {
@@ -347,10 +350,10 @@ SCENES.forEach(([d, s]) => container.appendChild(buildSceneBlock(d, s)));
 
 // ── Example panel (Self-Attention model) ──
 const EXAMPLES = [
-  ["nusc", "scene-0518"],
-  ["nusc", "scene-1083"],
-  ["nusc", "scene-0348"],
-  ["av2",  "4935629c-fd9e-3b2f-b68e-9489c89585df"],
+  ["nusc", "example-1"],
+  ["nusc", "example-2"],
+  ["nusc", "example-3"],
+  ["av2",  "example-1"],
 ];
 const FPS = 10;
 // Per dataset: camera grid layout + grid-area → camera file name
@@ -391,7 +394,7 @@ function buildExampleBlock(dsKey, scene) {
 
   const title = document.createElement("div");
   title.className = "scene-title";
-  title.innerHTML = `<span>${ds.name}: ${scene}</span>`;
+  title.innerHTML = `<span>${ds.name}: Example ${exampleNo(dsKey, scene)}</span>`;
   const btn = document.createElement("button");
   btn.textContent = "▶ Play / ⏸ Pause";
   btn.addEventListener("click", () => {
@@ -503,7 +506,7 @@ setPlaying(true);
             Commons Attribution-ShareAlike 4.0 International License</a>.
           </p>
           <p>
-            Source Code from <a href="https://nerfies.github.io">Nerfies</a> and <a href="https://humanoid-next-token-prediction.github.io/">Humanoid Next Token Prediction</a>.
+            Source Code from <a href="https://map-tracker.github.io/">MapTracker</a>, <a href="https://nerfies.github.io">Nerfies</a>, and <a href="https://humanoid-next-token-prediction.github.io/">Humanoid Next Token Prediction</a>.
           </p>
         </div>
       </div>
