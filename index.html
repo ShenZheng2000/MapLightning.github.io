@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="MapLightning: Online Vectorized HD Map Construction with 1D Map Tokens.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MapLightning: Online Vectorized HD Map Construction with 1D Map Tokens</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/video-grid.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+
+      <a class="navbar-item" href="https://imaging.cs.cmu.edu/">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+      <span class="navbar-item" >
+        MapLightning
+      </span>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://shenzheng2000.github.io/WarpI2I.github.io/">
+            WarpI2I
+          </a>
+          <a class="navbar-item" href="https://www.cs.cmu.edu/~roadwork/">
+            ROADWork Dataset
+          </a>
+          <a class="navbar-item" href="https://instancewarp.github.io/">
+            Instance-Warp
+          </a>
+          <a class="navbar-item" href="https://shenzheng2000.github.io/tpsence.github.io/">
+            TPSeNCE
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">⚡MapLightning: Online Vectorized HD Map Construction with 1D Map Tokens</h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://shenzheng2000.github.io/">Shen Zheng</a></span>,
+            <span class="author-block">
+              <a href="https://anuragxel.github.io/">Anurag Ghosh</a></span>,
+            <span class="author-block">
+              <a href="https://marvils.org/mani">Mani Ramanagopal</a></span>,
+            <span class="author-block">
+              <a href="https://www.cs.cmu.edu/~srinivas/">Srinivasa Narasimhan</a></span>
+          </div>
+
+          <!-- Affiliation BELOW authors -->
+          <div class="is-size-5 publication-authors" style="margin-top: 0.5em;">
+            <span class="author-block">Carnegie Mellon University</span>
+          </div>
+
+          <!-- Links -->
+          <div class="column has-text-centered" style="margin-top: 1em;">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2610.01905" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+            </div>
+          </div>
+
+          <!-- TLDR -->
+          <div class="content has-text-centered is-size-5" style="margin-top: 1.5em;">
+            <p style="text-wrap: pretty;"><b>TL;DR:</b> MapLightning replaces dense BEV with compact 1D map tokens 
+              for online vectorized HD map construction: 
+              <b>16.7×</b> fewer tokens, <b>53%</b> less memory, <b>40+ FPS</b> inference, and <b>10%+</b> higher mAP.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+          <div class="column is-full-width">
+              <h2 class="title is-3">Aggregating multi-view image tokens into a scene representation</h2>
+              <div class="content">
+                  <img src="./assets/fig_aggregation.png"
+                       class="publication-image"
+                       alt="Aggregating multi-view image tokens into a scene representation" />
+                  <p>
+                    <b>(a)</b> BEV-based methods project image features onto a dense grid of fixed BEV cells, few of which contain map elements.
+                    <b>(b)</b> Vanilla cross-attention compresses image tokens into compact map tokens, with no image-to-image or map-to-map interaction.
+                    <b>(c)</b> Our self-attention attends to and refines all tokens jointly.
+                  </p>
+              </div>
+          </div>
+      </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+          <div class="column is-full-width">
+              <h2 class="title is-3">Overview of MapLightning</h2>
+              <div class="content">
+                  <img src="./assets/fig_method.png"
+                       class="publication-image"
+                       alt="Overview of MapLightning" />
+                  <p>
+                    A shared image backbone encodes each of the C camera views over T timesteps into image tokens,
+                    which are flattened and augmented with learned positional, camera, and time embeddings.
+                    We concatenate them with K learnable map tokens and jointly refine both with a self-attention mapper.
+                    The image tokens are then discarded, and the compact map tokens serve as the scene representation,
+                    which task-specific decoders attend to with full cross-attention.
+                  </p>
+              </div>
+          </div>
+      </div>
+  </div>
+</section>
+
+
+<!-- ================= Video results ================= -->
+<style>
+  #results { font-family: Arial, Helvetica, sans-serif; color: #000; }
+  #results *, #results *::before, #results *::after { box-sizing: border-box; }
+  #results button { background: #fff; color: #000; border: 1px solid #999; border-radius: 4px; padding: 4px 10px; cursor: pointer; font-size: 1rem; font-family: inherit; line-height: 1.3; height: auto; }
+  #results button:hover { background: #eee; }
+  #results .res-bar { position: sticky; top: 0; z-index: 10; height: 50px; background: #fff; padding: 0 12px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #ccc; }
+  #results .speed-group { display: flex; align-items: center; gap: 3px; }
+  #results .speed-group span { font-size: 1rem; color: #444; }
+  #results .speed-btn.active { background: #ddd; border-color: #555; font-weight: bold; }
+  #results .scene-block { padding: 24px 12px 32px; }
+  #results .scene-block + .scene-block { border-top: 2px solid #000; }
+  #results .scene-title { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; padding: 4px 0; margin-bottom: 8px; }
+  #results .scene-title button { font-size: 0.95rem; }
+  #results .fig-grid { display: grid; grid-template-columns: 150px repeat(4, 1fr); grid-template-rows: 44px auto auto; }
+  #results .fig-grid > div { border-right: 2px dashed #555; border-bottom: 2px dashed #555; }
+  #results .fig-grid > div:nth-child(5n) { border-right: none; }
+  #results .fig-grid > div:nth-child(n+11) { border-bottom: none; }
+  #results .col-hdr { display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  #results .row-lbl { display: flex; align-items: center; justify-content: center; padding: 0 6px; }
+  #results .row-lbl span { font-size: 1.1rem; text-align: center; line-height: 1.3; }
+  #results .vid-cell { padding: 6px; }
+  #results .vid-cell video { width: 100%; display: block; background: #fff; cursor: pointer; }
+  #results .example-block { padding: 24px 12px 32px; }
+  #results h2.res-section { font-size: 1.7rem; font-weight: normal; padding: 24px 12px 4px; }
+  #results h2.res-section.divided { border-top: 2px solid #000; margin-top: 8px; }
+  #results .example-block + .example-block { border-top: 2px solid #000; }
+  #results .ex-grid { --h: clamp(320px, calc(100vh - 260px), 700px); display: grid; grid-template-columns: auto auto; justify-content: center; gap: 10px; }
+  #results .ex-box { border: 2px dashed #555; padding: 6px 10px 10px; display: flex; flex-direction: column; }
+  #results .ex-box.cams { grid-row: 1 / span 2; }
+  #results .box-hdr { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  #results .box-hdr h3 { font-size: 1.3rem; font-weight: normal; white-space: nowrap; }
+  #results .box-hdr .t { font-size: 1.3rem; white-space: nowrap; }
+  #results .ex-box > video { display: block; width: auto; margin: 0 auto; background: #fff; cursor: pointer; }
+  #results .cam-wrap { flex: 1; display: flex; align-items: center; justify-content: center; }
+  #results .cam-abs video { display: block; cursor: pointer; }
+  #results .cam-abs { position: relative; flex: none; }
+  #results .cam-abs > * { position: absolute; }
+  #results .cam-abs .car { display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; }
+  #results .cam-abs .car img { width: 140%; max-width: none; flex: none; transform: rotate(-90deg); }
+</style>
+
+<section class="section" style="padding-bottom: 0;">
+  <h2 class="title is-3 has-text-centered">Video Results</h2>
+</section>
+
+<div id="results">
+  <div class="res-bar">
+    <button id="btn-play-all">&#9654; Play all</button>
+    <button id="btn-restart" title="Restart all">&#x23EE;</button>
+    <div class="speed-group">
+      <span>Speed:</span>
+      <button class="speed-btn active" data-rate="1">5×</button>
+      <button class="speed-btn" data-rate="0.5">2.5×</button>
+      <button class="speed-btn" data-rate="0.2">1× (real-time)</button>
+    </div>
+  </div>
+
+  <h2 class="res-section">Example reconstruction results</h2>
+  <div id="example-container"></div>
+
+  <h2 class="res-section divided">Comparisons with baselines</h2>
+  <div id="scenes-container"></div>
+</div>
+
+<script>
+const R = document.getElementById("results");
+// Relative paths: videos/<dataset>/<scene>/{per_frame,sequence}/<method>.mp4
+const DATASETS = {
+  nusc: { name: "nuScenes",   dir: "videos/nuscenes" },
+  av2:  { name: "Argoverse2", dir: "videos/argoverse2" },
+};
+const METHOD_FILE = { bev: "bev_projection", ca: "cross_attention", ours: "self_attention", gt: "ground_truth" };
+const vidPath = kind => Object.fromEntries(Object.entries(METHOD_FILE).map(
+  ([k, f]) => [k, (d, s) => `${d.dir}/${s}/${kind}/${f}.mp4`]));
+const LOCAL  = vidPath("per_frame");
+const GLOBAL = vidPath("sequence");
+
+const SCENES = [
+  ["nusc", "scene-0518"],
+  ["nusc", "scene-1083"],
+  ["nusc", "scene-0348"],
+  ["av2",  "4935629c-fd9e-3b2f-b68e-9489c89585df"],
+];
+const COLS = [["BEV Projection","bev"], ["Cross-Attention","ca"], ["Self-Attention","ours"], ["Ground Truth","gt"]];
+
+let currentRate = 1;
+let isPlaying = false;
+
+const allVideos   = () => Array.from(R.querySelectorAll("video"));
+const sceneVideos = b  => Array.from(b.querySelectorAll("video"));
+
+function setPlaybackRate(rate) {
+  currentRate = rate;
+  allVideos().forEach(v => { v.playbackRate = rate; });
+  R.querySelectorAll(".speed-btn").forEach(b =>
+    b.classList.toggle("active", parseFloat(b.dataset.rate) === rate));
+}
+R.querySelectorAll(".speed-btn").forEach(btn =>
+  btn.addEventListener("click", () => setPlaybackRate(parseFloat(btn.dataset.rate))));
+
+const btnPlayAll = R.querySelector("#btn-play-all");
+function setPlaying(s) { isPlaying = s; btnPlayAll.textContent = s ? "⏸ Pause all" : "▶ Play all"; }
+function play(vs)    { vs.forEach(v => { v.playbackRate = currentRate; v.play().catch(() => {}); }); }
+function pause(vs)   { vs.forEach(v => v.pause()); }
+function restart(vs) { vs.forEach(v => { v.currentTime = 0; }); play(vs); }
+
+// Global toggle: pause everything, or resume autoplay of the blocks on screen
+btnPlayAll.addEventListener("click", () => {
+  const pauseNow = isPlaying;
+  blocks.forEach(b => { b.userPaused = pauseNow; syncBlock(b); });
+  setPlaying(!pauseNow);
+});
+R.querySelector("#btn-restart").addEventListener("click", () => {
+  blocks.forEach(b => { b.userPaused = false; sceneVideos(b).forEach(v => { v.currentTime = 0; }); syncBlock(b); });
+  setPlaying(true);
+});
+
+function vidCell(src) {
+  const cell = document.createElement("div");
+  cell.className = "vid-cell";
+  const v = document.createElement("video");
+  v.src = src; v.muted = true; v.playsInline = true; v.preload = "metadata";
+  cell.appendChild(v);
+  return cell;
+}
+
+function addRow(grid, cls, label, paths, ds, scene) {
+  const lbl = document.createElement("div");
+  lbl.className = `row-lbl ${cls}`;
+  lbl.innerHTML = `<span>${label}</span>`;
+  grid.appendChild(lbl);
+  COLS.forEach(([, k]) => grid.appendChild(vidCell(paths[k](ds, scene))));
+}
+
+function buildSceneBlock(dsKey, scene) {
+  const ds = DATASETS[dsKey];
+  const block = document.createElement("div");
+  block.className = "scene-block";
+
+  const title = document.createElement("div");
+  title.className = "scene-title";
+  title.innerHTML = `<span>${ds.name}: ${scene}</span>`;
+  const btn = document.createElement("button");
+  btn.textContent = "▶ Play / ⏸ Pause";
+  btn.addEventListener("click", () => {
+    const vs = sceneVideos(block);
+    block.userPaused = vs.some(v => !v.paused);
+    block.userPaused ? pause(vs) : play(vs);
+  });
+  const btnR = document.createElement("button");
+  btnR.textContent = "⏮ Restart";
+  btnR.addEventListener("click", () => { block.userPaused = false; restart(sceneVideos(block)); });
+  title.append(btn, btnR);
+  block.appendChild(title);
+
+  const grid = document.createElement("div");
+  grid.className = "fig-grid";
+  const corner = document.createElement("div");
+  corner.className = "corner";
+  grid.appendChild(corner);
+  COLS.forEach(([text, cls]) => {
+    const h = document.createElement("div");
+    h.className = `col-hdr ${cls}`;
+    h.textContent = text;
+    grid.appendChild(h);
+  });
+  addRow(grid, "local",  "Per-frame<br>reconstruction", LOCAL,  ds, scene);
+  addRow(grid, "global", "Sequence-level<br>reconstruction", GLOBAL, ds, scene);
+  block.appendChild(grid);
+
+  // clicking any video toggles that scene only
+  grid.addEventListener("click", e => { if (e.target.tagName === "VIDEO") btn.click(); });
+  return block;
+}
+
+const container = R.querySelector("#scenes-container");
+SCENES.forEach(([d, s]) => container.appendChild(buildSceneBlock(d, s)));
+
+// ── Example panel (Self-Attention model) ──
+const EXAMPLES = [
+  ["nusc", "scene-0518"],
+  ["nusc", "scene-1083"],
+  ["nusc", "scene-0348"],
+  ["av2",  "4935629c-fd9e-3b2f-b68e-9489c89585df"],
+];
+const FPS = 10;
+// Per dataset: camera grid layout + grid-area → camera file name
+const CAM_LAYOUT = {
+  // nuScenes: all cams 480x272. Side cam width S=1 (h=0.567), narrow car strip C=0.45;
+  // front/back centered over the car strip. [x, y, w]
+  nusc: {
+    W: 2.45, H: 2.268,
+    pos: { CAM_FRONT:      [0.725, 0, 1],
+           CAM_FRONT_LEFT: [0, 0.567, 1],   CAM_FRONT_RIGHT: [1.45, 0.567, 1],
+           CAM_BACK_LEFT:  [0, 1.134, 1],   CAM_BACK_RIGHT:  [1.45, 1.134, 1],
+           CAM_BACK:       [0.725, 1.701, 1] },
+    car: [1, 0.567, 0.45, 1.134],  // [x, y, w, h]
+  },
+  // AV2 is placed absolutely (front-center is portrait, rear pair sits side by side at the bottom).
+  // Units: side cam width S=1 (h=0.769), center width C=0.65 (front-center h=0.845). [x, y, w]
+  av2: {
+    W: 2.65, H: 2.707,
+    pos: { ring_front_center: [1, 0, 0.65],
+           ring_front_left:   [0, 0.4, 1],     ring_front_right: [1.65, 0.4, 1],
+           ring_side_left:    [0, 1.169, 1],   ring_side_right:  [1.65, 1.169, 1],
+           ring_rear_left:    [0.325, 1.938, 1], ring_rear_right: [1.325, 1.938, 1] },
+    car: [1, 0.845, 0.65, 1.093],  // [x, y, w, h]
+  },
+};
+const CAR_ICON = "assets/car.png";
+
+function makeVideo(src) {
+  const v = document.createElement("video");
+  v.src = src; v.muted = true; v.playsInline = true; v.preload = "metadata";
+  return v;
+}
+
+function buildExampleBlock(dsKey, scene) {
+  const ds = DATASETS[dsKey];
+  const block = document.createElement("div");
+  block.className = "example-block";
+
+  const title = document.createElement("div");
+  title.className = "scene-title";
+  title.innerHTML = `<span>${ds.name}: ${scene}</span>`;
+  const btn = document.createElement("button");
+  btn.textContent = "▶ Play / ⏸ Pause";
+  btn.addEventListener("click", () => {
+    const vs = sceneVideos(block);
+    block.userPaused = vs.some(v => !v.paused);
+    block.userPaused ? pause(vs) : play(vs);
+  });
+  const btnR = document.createElement("button");
+  btnR.textContent = "⏮ Restart";
+  btnR.addEventListener("click", () => { block.userPaused = false; restart(sceneVideos(block)); });
+  title.append(btn, btnR);
+  block.appendChild(title);
+
+  const grid = document.createElement("div");
+  grid.className = "ex-grid";
+
+  // Left: surround-view input videos around the ego car
+  const cams = document.createElement("div");
+  cams.className = "ex-box cams";
+  cams.innerHTML = `<div class="box-hdr"><span class="t">t = 0</span><h3>Input videos</h3><span></span></div>`;
+  const camGrid = document.createElement("div");
+  camGrid.className = "cam-grid";
+  const layout = CAM_LAYOUT[dsKey];
+  const camSrc = cam => `${ds.dir}/${scene}/cameras/${cam}.mp4`;
+  const car = document.createElement("div");
+  car.className = "car";
+  car.innerHTML = `<img src="${CAR_ICON}" alt="">`;
+  camGrid.className = "cam-abs";
+  camGrid.style.aspectRatio = `${layout.W} / ${layout.H}`;
+  camGrid.style.width = `calc(var(--h) * 0.9 * ${layout.W / layout.H})`;
+  const place = (el, x, y, w, h) => {
+    el.style.left = `${100 * x / layout.W}%`;  el.style.top = `${100 * y / layout.H}%`;
+    el.style.width = `${100 * w / layout.W}%`;
+    if (h !== undefined) el.style.height = `${100 * h / layout.H}%`;
+  };
+  Object.entries(layout.pos).forEach(([cam, [x, y, w]]) => {
+    const v = makeVideo(camSrc(cam));
+    place(v, x, y, w);
+    camGrid.appendChild(v);
+  });
+  place(car, ...layout.car);
+  camGrid.appendChild(car);
+  const camWrap = document.createElement("div");
+  camWrap.className = "cam-wrap";
+  camWrap.appendChild(camGrid);
+  cams.appendChild(camWrap);
+  grid.appendChild(cams);
+
+  // Right: per-frame (top) and sequence-level (bottom), Self-Attention model
+  // frac = share of --h; widths follow each video's own aspect ratio
+  [["Per-frame reconstruction", LOCAL.ours(ds, scene), 0.36],
+   ["Sequence-level reconstruction", GLOBAL.ours(ds, scene), 0.64]].forEach(([text, src, frac]) => {
+    const box = document.createElement("div");
+    box.className = "ex-box";
+    box.innerHTML = `<div class="box-hdr"><span class="t">t = 0</span><h3>${text}</h3><span></span></div>`;
+    const v = makeVideo(src);
+    v.style.height = `calc(var(--h) * ${frac})`;
+    box.appendChild(v);
+    grid.appendChild(box);
+  });
+  block.appendChild(grid);
+
+  grid.addEventListener("click", e => { if (e.target.tagName === "VIDEO") btn.click(); });
+
+  // frame counter, driven by the front camera
+  const ref = camGrid.querySelector("video");
+  const labels = block.querySelectorAll(".t");
+  (function tick() {
+    const last = isFinite(ref.duration) ? Math.round(ref.duration * FPS) - 1 : Infinity;
+    const t = Math.min(Math.floor(ref.currentTime * FPS), last);
+    labels.forEach(l => { l.textContent = `t = ${t}`; });
+    requestAnimationFrame(tick);
+  })();
+  return block;
+}
+
+const exContainer = R.querySelector("#example-container");
+EXAMPLES.forEach(([d, s]) => exContainer.appendChild(buildExampleBlock(d, s)));
+
+// ── Autoplay: loop only the blocks on screen, pause the rest ──
+function syncBlock(b) {
+  const vs = sceneVideos(b);
+  visible.has(b) && !b.userPaused ? play(vs) : pause(vs);
+}
+const visible = new Set();
+const blocks = Array.from(R.querySelectorAll(".example-block, .scene-block"));
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); syncBlock(e.target); });
+}, { threshold: 0.25 });
+blocks.forEach(b => {
+  // synced loop: once every video in the block has ended, restart them together
+  const vs = sceneVideos(b);
+  vs.forEach(v => v.addEventListener("ended", () => {
+    if (vs.every(x => x.ended)) restart(vs);
+  }));
+  observer.observe(b);
+});
+setPlaying(true);
+</script>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            Source Code from <a href="https://nerfies.github.io">Nerfies</a> and <a href="https://humanoid-next-token-prediction.github.io/">Humanoid Next Token Prediction</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
